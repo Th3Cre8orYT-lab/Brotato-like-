@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#101827"><title>AINCRAD: CARD DUEL</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div class="logo">AINCRAD <span>CARD DUEL</span></div>
+    <div class="floor">FLOOR 01 · THE MAZE OF BEGINNINGS</div>
+    <button class="icon-btn" id="helpBtn" aria-label="How to play">?</button>
+  </header>
+  <main>
+    <section class="arena">
+      <div class="enemy-side">
+        <div class="enemy-info"><div><small>FLOOR GUARDIAN</small><h2 id="enemyName">Feral Direwolf</h2></div><div class="enemy-level" id="enemyLevel">LV. 3</div></div>
+        <div class="enemy-art" id="enemyArt"><div class="enemy-aura"></div><div class="wolf">🐺</div><div class="enemy-eyes">◆ ◆</div></div>
+        <div class="enemy-health"><div class="health-label"><span>ENEMY HP</span><b id="enemyHpText">120 / 120</b></div><div class="health-track"><i id="enemyHpBar"></i></div></div>
+        <div class="intent" id="intent"><span>⚔</span> Preparing an attack · 12 damage</div>
+        <div class="enemy-status" id="enemyStatus"></div>
+      </div>
+      <div class="battle-divider"><span>VS</span></div>
+      <div class="hero-side">
+        <div class="hero-art"><div class="hero-aura"></div><div class="hero-emoji">🗡️</div><div class="hero-rune">✧</div></div>
+        <div class="hero-info"><div><small>ELITE SWORDSMAN</small><h2>YOU · <span id="heroLevel">LV. 1</span></h2></div><div class="hero-title">BLACK SWORD</div></div>
+        <div class="hero-health"><div class="health-label"><span>YOUR HP</span><b id="heroHpText">80 / 80</b></div><div class="health-track"><i id="heroHpBar"></i></div></div>
+        <div class="hero-xp"><span>EXPERIENCE</span><div class="xp-track"><i id="xpBar"></i></div><b id="xpText">0 / 60 XP</b></div>
+        <div class="hero-stats"><span>🛡 <b id="blockText">0</b> BLOCK</span><span>✦ <b id="goldText">25</b> COL</span><span>⚡ <b id="energyText">3</b> ENERGY</span></div>
+      </div>
+    </section>
+    <section class="battle-bottom">
+      <div class="turn-row"><div><span class="eyebrow">YOUR HAND</span><h3>Choose your move</h3></div><div class="turn-actions"><span id="turnText">YOUR TURN</span><button id="endTurn" class="end-btn">END TURN ↗</button></div></div>
+      <div id="hand" class="hand"></div>
+      <div class="bottom-row"><div class="deck-info"><span>▤ DRAW PILE <b id="drawCount">12</b></span><span>▣ DISCARD <b id="discardCount">0</b></span></div><div class="battle-log" id="battleLog">A Feral Direwolf blocks your path. Draw your blade.</div><button id="restartBtn" class="quiet-btn">↻ NEW RUN</button></div>
+    </section>
+  </main>
+  <div class="overlay hidden" id="helpOverlay"><div class="modal"><button class="close" id="closeHelp">×</button><p class="eyebrow">FIELD MANUAL</p><h2>How to duel</h2><p>Play cards by clicking them. Each turn you have <b>3 energy</b>. Attacks deal damage, guards build block, and techniques apply powerful effects.</p><ul><li>End your turn to let the enemy act.</li><li>Block absorbs incoming damage and resets after the enemy turn.</li><li>Defeat enemies to earn experience and COL.</li><li>Level up to increase maximum HP and unlock a stronger deck.</li></ul><p class="note">Progress is saved locally in this browser. This is an original fan-inspired prototype, not an official Sword Art Online game.</p><button class="primary" id="gotIt">UNDERSTOOD</button></div></div>
+  <div class="overlay hidden" id="resultOverlay"><div class="modal result-modal"><p class="eyebrow" id="resultEyebrow">VICTORY</p><h2 id="resultTitle">Floor cleared!</h2><p id="resultText">The path to the next floor opens.</p><button class="primary" id="continueBtn">CONTINUE</button></div></div>
+  <footer>AINCRAD: CARD DUEL <span>·</span> AN ORIGINAL FAN-INSPIRED GAME</footer>
+</div>
+<script src="game.js"></script>
+</body></html>
